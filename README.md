@@ -126,6 +126,6 @@ Have an idea that doesn't fit here? Open an issue — we'd love to hear it.
 
 ## 📄 License & Privacy
 
-- **License: This project is licensed under the Apache License 2.0 - see the LICENSE file for details.
-- **Privacy Policy: Read our zero-tracking, on-device policy at [https://waletta.github.io/flyskai/](https://waletta.github.io/flyskai/).
+- License: This project is licensed under the Apache License 2.0 - see the LICENSE file for details.
+- Privacy Policy: Read our zero-tracking, on-device policy at [https://waletta.github.io/flyskai/](https://waletta.github.io/flyskai/).
 
