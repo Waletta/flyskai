@@ -117,7 +117,8 @@ Contributions from pilots, passengers, and developers are warmly welcomed!
 
 - **Fear of Flying Mode:** A calming, reassuring mode for nervous passengers — plain-language explanations of what's happening, why the plane is banking, what turbulence really is, and gentle reassurance that everything is normal. Because "the wing is flexing" is *supposed* to happen.
 - **Flight Attitude Alerts:** Configurable alerts for bank angle, pitch, and other attitude parameters — useful for aviation enthusiasts, student pilots, and anyone who wants to know *why* the cabin just tilted.
-- **Offline AI LLM:** A fully offline language model that lets you chat about the cities, landmarks, and terrain you're flying over — no Wi-Fi, no cellular, no data plan required. Just you, the window seat, and a very well-read AI.
+- **Offline AI Flight Companion (for Fear of Flying & Live Insights):**
+  Integrate a lightweight, on-device LLM (e.g., **Llama 3.2 1B/3B** or **Gemma 2B** quantized via `llama.cpp` / MediaPipe) that runs 100% offline in Airplane Mode. By feeding real-time FlyskAI telemetry (pitch, bank angle, vertical speed, altitude, and turbulence/G-load) into the model's context, nervous flyers can get instant, calm, plain-language explanations of what the aircraft is doing right now—e.g., *"We are banking 12° left at 12,000 ft as part of a normal departure turn; everything is well within standard limits."*
 
 Have an idea that doesn't fit here? Open an issue — we'd love to hear it.
 
@@ -125,5 +126,6 @@ Have an idea that doesn't fit here? Open an issue — we'd love to hear it.
 
 ## 📄 License & Privacy
 
-- **License**: This project is licensed under the Apache License 2.0 - see the [LICENSE](LICENSE) file for details.
-- **Privacy Policy**: Read our zero-tracking, on-device policy in [PRIVACY.md](PRIVACY.md).
+- License: This project is licensed under the Apache License 2.0 - see the LICENSE file for details.
+- Privacy Policy: Read our zero-tracking, on-device policy at [https://waletta.github.io/flyskai/](https://waletta.github.io/flyskai/).
+
