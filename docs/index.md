@@ -1,6 +1,6 @@
 # Privacy Policy for FlyskAI
 
-*Last updated: December 2026*
+*Last updated: December 1, 2026*
 
 FlyskAI ("the App") is an open-source, non-commercial in-flight companion app created out of a passion for aviation. Your privacy is fundamental to our design: **FlyskAI does not track, collect, sell, or store your personal data.**
 
@@ -11,7 +11,7 @@ FlyskAI ("the App") is an open-source, non-commercial in-flight companion app cr
 ### Precise and Approximate Location (`ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`)
 * **Purpose:** The app accesses your device's hardware GNSS (GPS) receiver to compute and display your real-time ground speed, altitude, ground track, heading, and moving-map position during flight.
 * **Ephemeral Processing Only:** Location coordinates are processed exclusively in-memory (RAM) in real time to draw your flight display. **Coordinates are never logged, stored on disk, or transmitted to any external server.**
-* **Airplane Mode Functionality:** The app communicates directly with on-device GNSS satellite chips without requiring network-assisted GPS (A-GPS), cellular tower data, or an active internet connection.
+* **Works in Airplane Mode — No Internet Required:** FlyskAI uses your phone's built-in GPS to show your speed, altitude, and position — no internet or mobile data needed. We highly recommend keeping your phone in **Airplane Mode during all flights** and simply turning on GPS/location. Fly safe! ✈️
 
 ### Device Sensors (Accelerometer, Gyroscope, Magnetometer)
 * **Purpose:** Used strictly in real time to calculate pitch, bank (attitude indicator/artificial horizon), and vertical acceleration (turbulence indications).
@@ -25,7 +25,10 @@ FlyskAI ("the App") is an open-source, non-commercial in-flight companion app cr
 FlyskAI uses the **Mapbox Maps SDK** to render vector map tiles.
 * When the device is online (e.g., prior to boarding), the SDK connects to Mapbox servers to download map tiles for rendering.
 * Mapbox may collect anonymous device technical telemetry in accordance with their own policy. You can review the [Mapbox Privacy Policy here](https://www.mapbox.com/legal/privacy).
-* Users may configure their own private Mapbox Access Token in the app settings, which is stored solely on your device's local private storage (`EncryptedSharedPreferences` / `DataStore`).
+* **Current testing phase:** The app includes a project-provided Mapbox Access Token so maps render without any setup. This shared token will be removed in a future release.
+* **Future releases:** Users will provide their own private Mapbox Access Token in the app settings, stored solely on your device's local private storage.
+* **Tip:** Open the app once while online before your flight so map tiles are cached for offline viewing.
+
 
 ---
 
