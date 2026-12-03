@@ -1,4 +1,4 @@
-package com.example.flyskai.ui.components
+package com.waletta.flyskai.ui.components
 
 import android.widget.Toast
 import androidx.compose.foundation.layout.Column
@@ -35,8 +35,8 @@ import androidx.navigation.NavController
 import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
-import com.example.flyskai.R
-import com.example.flyskai.ui.shared.AppSettings
+import com.waletta.flyskai.R
+import com.waletta.flyskai.ui.shared.AppSettings
 import model.knownAirports
 import model.Airport
 

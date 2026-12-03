@@ -1,6 +1,6 @@
 package model
 
-import com.example.flyskai.ui.shared.UnitSystem
+import com.waletta.flyskai.ui.shared.UnitSystem
 import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.pow

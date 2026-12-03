@@ -37,11 +37,11 @@ plugins {
         }
 
 
-        namespace = "com.example.flyskai"
+        namespace = "com.waletta.flyskai"
         compileSdk = 37
 
         defaultConfig {
-            applicationId = "com.example.flyskai"
+            applicationId = "com.waletta.flyskai"
             minSdk = 26
             targetSdk = 35
             versionCode = 1
@@ -56,6 +56,14 @@ plugins {
                 isDebuggable = true
                 // Disable lint for this variant
                 enableUnitTestCoverage = false
+            }
+            release {
+                isMinifyEnabled = true
+                isShrinkResources = true
+                proguardFiles(
+                    getDefaultProguardFile("proguard-android-optimize.txt"),
+                    "proguard-rules.pro"
+                )
             }
         }
         compileOptions {

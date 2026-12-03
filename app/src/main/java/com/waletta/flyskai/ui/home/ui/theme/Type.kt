@@ -1,4 +1,4 @@
-package com.example.flyskai.ui.home.ui.theme
+package com.waletta.flyskai.ui.home.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle

@@ -1,7 +1,7 @@
-package com.example.flyskai
+package com.waletta.flyskai
 
 import android.Manifest
-import com.example.flyskai.ui.components.MainScreen
+import com.waletta.flyskai.ui.components.MainScreen
 import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.hardware.SensorManager
@@ -17,8 +17,8 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.core.app.ActivityCompat
 import androidx.lifecycle.lifecycleScope
-import com.example.flyskai.databinding.ActivityMainBinding
-import com.example.flyskai.ui.shared.CockPitViewModel
+import com.waletta.flyskai.databinding.ActivityMainBinding
+import com.waletta.flyskai.ui.shared.CockPitViewModel
 import com.google.android.gms.location.LocationCallback
 import com.google.android.gms.location.LocationRequest
 import com.google.android.gms.location.LocationResult

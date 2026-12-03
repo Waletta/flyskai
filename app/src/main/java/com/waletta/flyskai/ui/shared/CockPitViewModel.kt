@@ -1,4 +1,4 @@
-package com.example.flyskai.ui.shared
+package com.waletta.flyskai.ui.shared
 
 import android.hardware.GeomagneticField
 import android.media.AudioManager

@@ -1,4 +1,4 @@
-package com.example.flyskai
+package com.waletta.flyskai
 
 import android.Manifest
 import android.content.Context

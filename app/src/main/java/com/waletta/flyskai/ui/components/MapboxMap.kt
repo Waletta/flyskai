@@ -1,4 +1,4 @@
-package com.example.flyskai.ui.components
+package com.waletta.flyskai.ui.components
 
 import android.graphics.Bitmap
 import androidx.appcompat.content.res.AppCompatResources
@@ -14,7 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.graphics.drawable.toBitmap
-import com.example.flyskai.R
+import com.waletta.flyskai.R
 import com.mapbox.geojson.Point
 import com.mapbox.maps.CameraOptions
 import com.mapbox.maps.MapView

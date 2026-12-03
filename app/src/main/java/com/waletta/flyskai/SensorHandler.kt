@@ -1,4 +1,4 @@
-package com.example.flyskai
+package com.waletta.flyskai
 
 import android.hardware.Sensor
 import android.hardware.SensorEvent

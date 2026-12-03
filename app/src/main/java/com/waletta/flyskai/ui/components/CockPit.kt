@@ -1,4 +1,4 @@
-package com.example.flyskai.ui.components
+package com.waletta.flyskai.ui.components
 
 import java.util.Locale
 import android.graphics.Typeface
@@ -22,7 +22,7 @@ import androidx.compose.runtime.remember
 import androidx.core.graphics.toColorInt
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.LocalDensity
-import com.example.flyskai.ui.shared.AltitudeUnit
+import com.waletta.flyskai.ui.shared.AltitudeUnit
 import java.lang.Math.toRadians
 import kotlin.math.abs
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -32,12 +32,12 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.clipRect
-import com.example.flyskai.ui.shared.SpeedUnit
+import com.waletta.flyskai.ui.shared.SpeedUnit
 import model.Airport
-import com.example.flyskai.ui.shared.AppSettings
-import com.example.flyskai.ui.shared.CockPitViewModel
-import com.example.flyskai.ui.shared.DistanceUnit
-import com.example.flyskai.ui.shared.VSIUnit
+import com.waletta.flyskai.ui.shared.AppSettings
+import com.waletta.flyskai.ui.shared.CockPitViewModel
+import com.waletta.flyskai.ui.shared.DistanceUnit
+import com.waletta.flyskai.ui.shared.VSIUnit
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter

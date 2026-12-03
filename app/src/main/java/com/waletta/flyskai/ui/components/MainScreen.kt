@@ -1,4 +1,4 @@
-package com.example.flyskai.ui.components
+package com.waletta.flyskai.ui.components
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -16,7 +16,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import com.example.flyskai.ui.shared.CockPitViewModel
+import com.waletta.flyskai.ui.shared.CockPitViewModel
 
 @Composable
 fun MainScreen(
