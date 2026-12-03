@@ -127,7 +127,7 @@ Have an idea that doesn't fit here? Open an issue — we'd love to hear it.
 ### 🧪 Join the FlyskAI Beta Flight Crew!
 FlyskAI is currently in closed testing on the Google Play Store before public release.
 Want early access to test FlyskAI on your next flight?
-1. Open an issue with the label `beta-tester`, or send an email to: `attilio.mucciaccio@gmail.com` with the subject **"FlyskAI Tester"**.
+1. Open an issue with the label `beta-tester`, or send an email to: `walitta@gmail.com` with the subject **"FlyskAI Tester"**.
 2. We will add your Google Play email address to the authorized test flight crew.
 3. You will receive an instant Play Store link to download the app directly on your Android device!
 
