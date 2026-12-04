@@ -154,7 +154,7 @@ fun DestinationInfoBar(
             textSize = textPxSize
             typeface = Typeface.MONOSPACE
             letterSpacing = 0f
-            color = "#FFA500".toColorInt() // Orange color
+            color = "#FFA500".toColorInt()
         }
     }
 
@@ -441,7 +441,7 @@ fun HeadingTrackCompass(
                 else -> android.graphics.Color.WHITE
             }
             val magneticFieldText = String.format(Locale.US, "MAG %.1f µT", magneticFieldStrength)
-                drawText(magneticFieldText, 8f, center.y + radius + 132f, labelPaint)
+            drawText(magneticFieldText, 8f, center.y + radius + 132f, labelPaint)
 
             labelPaint.color = android.graphics.Color.WHITE
             val bankText = if (isCalibrating) "Calibrating..." else String.format(Locale.US, "BA %02.0f°", bank)
@@ -592,7 +592,6 @@ fun SpeedTapeAirbus(
         // Overspeed/Underspeed indicators can be drawn here, behind the static box
         // ...
 
-        // 2. Draw the Static Indicator Box and Pointer
         drawRect(
             color = Color.Black,
             topLeft = Offset(center.x - indicatorBoxWidth / 2, indicatorTop),
@@ -607,7 +606,6 @@ fun SpeedTapeAirbus(
         }
         drawPath(pointerPath, color = Color.Yellow)
 
-        // 3. Draw the actual current speed text LAST to ensure it's on top
         drawContext.canvas.nativeCanvas.drawText(
             value.toString(),
             center.x,

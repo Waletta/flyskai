@@ -140,8 +140,6 @@ fun DestinationDialog(
                     modifier = Modifier.padding(bottom = 16.dp)
                 )
 
-
-                // 🔥 Search field
                 TextField(
                     value = searchText,
                     onValueChange = { searchText = it },
@@ -154,7 +152,7 @@ fun DestinationDialog(
 
                 LazyColumn(
                     modifier = Modifier
-                        .weight(1f) // important: allow scrolling inside available space
+                        .weight(1f)
                         .fillMaxWidth()
                 ) {
                     itemsIndexed(options) { index, option ->

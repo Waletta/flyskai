@@ -91,6 +91,9 @@ class CockPitViewModel : ViewModel() {
 
     private val _eta = MutableStateFlow<Long?>(null)
     val eta: StateFlow<Long?> = _eta.asStateFlow()
+    
+    private var lastRawPitch = 0f
+    private var lastRawBank = 0f
 
     private val vsiSmoother = VsiSmoother(alpha = 0.2f)
     private val pitchSmoother = ValueSmoother(alpha = 0.1f, deadband = 0.2f)
@@ -127,8 +130,8 @@ class CockPitViewModel : ViewModel() {
 
     fun onDestinationSelected(icao: String) {
         setDestinationByIcao(icao)
-        pitchReference = _acState.value.pitch
-        bankAngleReference = _acState.value.bank
+        pitchReference = lastRawPitch
+        bankAngleReference = lastRawBank
         _showDestinationDialog.value = false
         startCalibrationIndication()
     }
@@ -195,8 +198,10 @@ class CockPitViewModel : ViewModel() {
         val deltaAlt = altitude - lastAltitude
         val rawVerticalSpeed = if (deltaTimeSec > 0.001) (deltaAlt / deltaTimeSec).toFloat() else 0f
         val smoothedVerticalSpeed = vsiSmoother.smooth(rawVerticalSpeed)
-        val smoothedPitch = pitchSmoother.smooth(pitch.coerceIn(-90f, 90f)) - pitchReference
-        val smoothedBank = bankSmoother.smooth(bank.coerceIn(-180f, 180f)) - bankAngleReference
+        lastRawPitch = pitch.coerceIn(-90f, 90f)
+        lastRawBank = bank.coerceIn(-180f, 180f)
+        val smoothedPitch = pitchSmoother.smooth(lastRawPitch) - pitchReference
+        val smoothedBank = bankSmoother.smooth(lastRawBank) - bankAngleReference
         val geoField = GeomagneticField(
             coordinates.latitude.toFloat(),
             coordinates.longitude.toFloat(),
