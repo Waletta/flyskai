@@ -17,7 +17,6 @@ gradle.projectsEvaluated {
 
 plugins {
         alias(libs.plugins.android.application)
-        alias(libs.plugins.kotlin.android)
         alias(libs.plugins.compose.compiler)
 }
 
@@ -77,13 +76,6 @@ plugins {
             resValues = true
         }
     }
-
-    kotlin {
-        compilerOptions {
-            jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11)
-        }
-    }
-
 
     dependencies {
         implementation(libs.androidx.okhttp3)
