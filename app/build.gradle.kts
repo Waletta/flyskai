@@ -75,6 +75,17 @@ plugins {
             viewBinding = true
             resValues = true
         }
+
+        packaging {
+            jniLibs {
+                keepDebugSymbols += listOf(
+                    "**/libandroidx.graphics.path.so",
+                    "**/libc++_shared.so",
+                    "**/libmapbox-common.so",
+                    "**/libmapbox-maps.so"
+                )
+            }
+        }
     }
 
     dependencies {
