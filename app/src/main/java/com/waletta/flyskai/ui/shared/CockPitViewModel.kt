@@ -28,6 +28,7 @@ private object Constants {
     const val CRUISE_SPEED_KPH = 830.0
     const val TOTAL_FLIGHT_PHASE_PENALTY_MS = 25 * 60 * 1000L
     const val LANDING_PHASE_EXTRA_TIME_MS = 15 * 60 * 1000L
+    const val CALIB_SAMPLE_COUNT = 5 
 }
 
 class ValueSmoother(
@@ -115,8 +116,13 @@ class CockPitViewModel : ViewModel() {
     private val toneGenerator = ToneGenerator(AudioManager.STREAM_ALARM, 100) // Initialize beep
     private var pitchReference: Float = 0f
     private var bankAngleReference: Float = 0f
+    private var needsCalibration = true
+    
+    private var calibSamples = 0
+    private var pitchSum = 0f
+    private var bankSum = 0f
 
-    private val _isCalibrating = MutableStateFlow(false)
+    private val _isCalibrating = MutableStateFlow(true)
     val isCalibrating: StateFlow<Boolean> = _isCalibrating.asStateFlow()
 
 
@@ -130,28 +136,37 @@ class CockPitViewModel : ViewModel() {
 
     fun onDestinationSelected(icao: String) {
         setDestinationByIcao(icao)
-        pitchReference = lastRawPitch
-        bankAngleReference = lastRawBank
         _showDestinationDialog.value = false
-        startCalibrationIndication()
     }
-
     fun onClearDestination() {
         setDestinationByIcao("")
-        pitchReference = 0f
-        bankAngleReference = 0f
         _showDestinationDialog.value = false
     }
 
     fun onDismissDestinationDialog() {
         _showDestinationDialog.value = false
     }
+    
+    private fun calibrateAttitude(rawPitch: Float, rawBank: Float) {
+    pitchReference = rawPitch
+    bankAngleReference = rawBank
+    pitchSmoother.reset()
+    bankSmoother.reset()
+    calibSamples = 0
+    pitchSum = 0f
+    bankSum = 0f
+    
+    _isCalibrating.value = true
+    viewModelScope.launch {
+        delay(5000L)
+        _isCalibrating.value = false
+        }
+    }
 
     private fun startCalibrationIndication() {
         pitchSmoother.reset()
         bankSmoother.reset()
 
-        // Set calibration flags to true
         _isCalibrating.value = true
 
         viewModelScope.launch {
@@ -200,6 +215,18 @@ class CockPitViewModel : ViewModel() {
         val smoothedVerticalSpeed = vsiSmoother.smooth(rawVerticalSpeed)
         lastRawPitch = pitch.coerceIn(-90f, 90f)
         lastRawBank = bank.coerceIn(-180f, 180f)
+        
+        if (needsCalibration) {
+            _isCalibrating.value = true
+            pitchSum += lastRawPitch
+            bankSum += lastRawBank
+            calibSamples++
+            if (calibSamples >= Constants.CALIB_SAMPLE_COUNT) {
+                needsCalibration = false
+                calibrateAttitude(pitchSum / calibSamples, bankSum / calibSamples)
+            }
+        }
+
         val smoothedPitch = pitchSmoother.smooth(lastRawPitch) - pitchReference
         val smoothedBank = bankSmoother.smooth(lastRawBank) - bankAngleReference
         val geoField = GeomagneticField(
@@ -227,9 +254,12 @@ class CockPitViewModel : ViewModel() {
 
         val distanceMetricToDestination = calculateDistanceToDestination(coordinates)
 
-        if (-smoothedPitch >= 20f || -smoothedPitch <= -10f) {
-            playSeatbeltChime()
+        if (!needsCalibration && (-smoothedPitch >= 20f || -smoothedPitch <= -10f)) {
+           playSeatbeltChime()
         }
+        
+        val calibrating = needsCalibration || _isCalibrating.value
+
 
         _acState.value = AircraftStateData(
             coordinates = coordinates,
@@ -237,8 +267,8 @@ class CockPitViewModel : ViewModel() {
             speed = speed,
             courseOverGround = courseOverGround,
             verticalSpeed = smoothedVerticalSpeed,
-            pitch = smoothedPitch.coerceIn(-50f, 50f),
-            bank = smoothedBank.coerceIn(-90f, 90f),
+            pitch = if(calibrating) 0f else  smoothedPitch.coerceIn(-50f, 50f),
+            bank = if(calibrating) 0f else smoothedBank.coerceIn(-90f, 90f),
             trueHeading = actualTrueHeading,
             magneticHeading = actualMagneticHeading,
             courseToDest = computedCourseToDest,
@@ -350,4 +380,5 @@ class CockPitViewModel : ViewModel() {
         val etaUtc = currentTime + remainingCruiseTimeMs + penalty
         return etaUtc
     }
+    
 }
